@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164738-3F04-SongLinProblem36MixedGraphMSTMoreThanFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple unweighted mixed graph $\\Gamma=(V,E,A)$ admitting multiple state transfer (MST) among more than four vertices? Equivalently, is there such a graph and a subset $S\\subseteq V$ with $|S|>4$ such that perfect state transfer occurs between every pair of distinct vertices in $S$?",
+          "title": "Song–Lin Problem 36 on multiple state transfer among more than four vertices in mixed graphs",
+          "value": "Determines whether the number of vertices mutually accessible by perfect state transfer can exceed four in a mixed graph. A single graph with five or more mutually transferring vertices gives an affirmative answer."
+        },
+        "zh": {
+          "statement": "是否存在有限、简单、无权混合图 $\\Gamma=(V,E,A)$，使得超过四个顶点之间发生多重态转移（MST）？等价地，是否存在这样的图和顶点子集 $S\\subseteq V$，满足 $|S|>4$，且 $S$ 中每对不同顶点之间均发生完美态转移？",
+          "title": "Song–Lin 问题 36：混合图中超过四个顶点之间的多重态转移",
+          "value": "判定混合图中可通过完美态转移相互到达的顶点数能否超过四。构造一张具有至少五个相互转移顶点的混合图即可给出肯定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xingkun Song",
+          "Huiqiu Lin"
+        ],
+        "locator": "The Electronic Journal of Combinatorics 33(3) (2026), #P3.60, §8, p. 27, Problem 36. Definitions in §2, pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Song and Lin posed Problem 36 in the journal article. Xingkun Song answered it affirmatively in arXiv:2610.08333v1, Theorem 1.1, Corollary 6.9 and Corollary 7.2, giving connected oriented graphs with complete classes of arbitrary finite size, including explicit five- and six-vertex classes. The TrureTuring contributors independently proved existence in the nonabelian oriented Cayley subclass at the cited revision, in Witness.result with the concrete six-vertex witness of Witness.six_vertex_transfer. The latter gives the full existence conclusion for mixed graphs via $H=\\mathrm{i}A$.",
+        "revision": "6e9b5be07a390b46b5349aac0ddffec240501af7",
+        "sha256": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899"
+      },
+      "state": "preparing",
+      "target_digest": "b5824df1ab2293e3597eef4ddaaae993d41dc7b359e64b4d478c12ffa800fee9"
+    }
+  }
 }
