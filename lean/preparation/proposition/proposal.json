@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite simple unweighted mixed graph $\\Gamma=(V,E,A)$ admitting multiple state transfer (MST) among more than four vertices?",
+      "id": "existence",
+      "lean_fragment": "∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V),\n    ∃ (H : Matrix V V ℂ) (S : Finset V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its Hermitian adjacency matrix $H$ has zero diagonal. An undirected edge $\\{u,v\\}$ gives $H_{uv}=H_{vu}=1$, an arc $u\\to v$ gives $H_{uv}=\\mathrm{i}$ and $H_{vu}=-\\mathrm{i}$, and absent connections give zero entries.",
+      "id": "adjacency",
+      "lean_fragment": "Hᴴ = H ∧ (∀ u, H u u = 0) ∧\n    ∀ u v, H u v = 0 ∨ H u v = 1 ∨ H u v = Complex.I ∨ H u v = -Complex.I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The transition matrix is $U(t)=\\exp(-\\mathrm{i}tH)$ for $t\\in\\mathbb{R}$.",
+      "id": "evolution",
+      "lean_fragment": "(H : Matrix V V ℂ) (u v : V) (t : ℝ) : Prop :=\n  ‖(NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)) v u‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $e_u$ for the coordinate unit vector of $u$, perfect state transfer from $u$ to $v$ means that there exist $t\\in\\mathbb{R}$ and a complex phase $\\gamma$ with $|\\gamma|=1$ such that $U(t)e_u=\\gamma e_v$. Equivalently, $|U(t)_{v,u}|=1$, since $U(t)$ is unitary.",
+      "id": "pst",
+      "lean_fragment": "‖(NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)) v u‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such a graph and a subset $S\\subseteq V$ with $|S|>4$ such that perfect state transfer occurs between every pair of distinct vertices in $S$?",
+      "id": "mst",
+      "lean_fragment": "songLin36MixedAdjacency H ∧ 4 < S.card ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → ∃ t : ℝ, songLin36Transfer H u v t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Transfer time and phase may depend on the ordered pair. By finiteness, existence of such an $S$ is equivalent to the maximum size of an MST subset being greater than four.",
+      "id": "pairwise-time",
+      "lean_fragment": "4 < S.card ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → ∃ t : ℝ, songLin36Transfer H u v t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e9b5be07a390b46b5349aac0ddffec240501af7",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the affirmative existence proposition using a finite Hermitian adjacency matrix, a subset of at least five vertices, and unit-modulus transition entries at pair-dependent real times.",
+      "credit": "Xingkun Song and Huiqiu Lin posed the problem in the 2026 journal article. Xingkun Song answered it affirmatively in arXiv:2610.08333v1, including Corollaries 6.9 and 7.2. TrureTuring contributors provide the fixed six-vertex oriented Cayley witness for the affirmative formal proof.",
+      "motivation": "The Hermitian adjacency framework permits directional perfect state transfer and multiple transferring vertices. Problem 36 of Song and Lin asks whether the observed four-vertex size can be exceeded.",
+      "statement": "Does there exist a finite simple unweighted mixed graph $\\Gamma=(V,E,A)$ admitting multiple state transfer (MST) among more than four vertices? Equivalently, is there such a graph and a subset $S\\subseteq V$ with $|S|>4$ such that perfect state transfer occurs between every pair of distinct vertices in $S$?",
+      "title": "Song–Lin Problem 36 on multiple state transfer among more than four vertices in mixed graphs"
+    },
+    "zh": {
+      "contribution": "以有限顶点类型及厄米邻接矩阵表示混合图，要求一个至少五点的子集，并对其中每个有序异点对给出使对应转移矩阵元模为一的实数时刻。",
+      "credit": "问题由 Xingkun Song 与 Huiqiu Lin 于 2026 年期刊论文提出。Xingkun Song 在 arXiv:2610.08333v1 的推论 6.9 和 7.2 等给出肯定书面答案。TrureTuring 贡献者提供固定的六点定向 Cayley 图形式化见证，蕴含原题的存在结论。",
+      "motivation": "厄米邻接矩阵允许研究混合图中的有向完美态转移及多重态转移。Song 与 Lin 在期刊定稿问题 36 询问可相互转移的顶点数能否超过四。",
+      "statement": "是否存在有限、简单、无权混合图 $\\Gamma=(V,E,A)$，使得超过四个顶点之间发生多重态转移（MST）？等价地，是否存在这样的图和顶点子集 $S\\subseteq V$，满足 $|S|>4$，且 $S$ 中每对不同顶点之间均发生完美态转移？",
+      "title": "Song–Lin 问题 36：混合图中超过四个顶点之间的多重态转移"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164738-3F04-SongLinProblem36MixedGraphMSTMoreThanFour",
+  "review_scope": {
+    "boundary_cases": "Sets of at most four vertices fail, five vertices suffice for the size condition, and equal vertices have the trivial zero-time transfer. The distinct pair condition retains all substantive obligations.",
+    "correspondence": {
+      "conclusion": "There exist a graph and a finite vertex subset of cardinality strictly larger than four, with perfect state transfer for each ordered distinct pair at some real time.",
+      "correspondence": "Unitary columns prove equivalence of the phase-vector condition and the norm-one entry at row v, column u. Finiteness equates a large subset with the maximum size exceeding four.",
+      "definitions": "Section 2 pages 3–4 defines H entries 0, 1, i, -i and Hermitian symmetry, evolution exp(-itH), unit-phase column-state PST, and MST on each pair.",
+      "hypotheses": "The finite simple unweighted mixed graph permits oriented graphs. The target imposes the adjacency conditions and no additional periodicity, connectivity or common time requirements.",
+      "reviewer": "site-review-lnJwzttIF5WkVd5hfJpIB4W2piCazsgA8bXkdAUbC5g",
+      "scope": "Affirmative existence for general mixed graphs. The oriented Cayley witness is a sufficient subclass construction and Song v1 Questions 2–4 impose separate conditions.",
+      "source_statement": "Journal article EJC 33(3), #P3.60, Section 8 page 27, Problem 36 asks “Is there a mixed graph that admits MST between more than four vertices?”"
+    },
+    "dependencies": "Mathlib provides finite sets, complex matrices, conjugate transpose, complex norms and matrix exponential. Mathematical correspondence uses unitarity of exp(-itH). The external witness is only used by the proof file.",
+    "domains": "Finite vertex type with decidable equality, complex square matrices, finite vertex subsets and real time, corresponding to the journal definitions.",
+    "nonvacuity": "The cardinality condition forces at least five vertices and at least twenty ordered distinct pairs, all subject to unit-modulus transfer. The written six-vertex witness confirms the intended existence scope.",
+    "preparer": "site-publication-6e9b5be07a390b46b5349aac0ddffec240501af7",
+    "reviewer": "site-review-lnJwzttIF5WkVd5hfJpIB4W2piCazsgA8bXkdAUbC5g",
+    "source_sha256": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899",
+    "target_digest": "b5824df1ab2293e3597eef4ddaaae993d41dc7b359e64b4d478c12ffa800fee9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song",
+      "Huiqiu Lin"
+    ],
+    "locator": "The Electronic Journal of Combinatorics 33(3) (2026), #P3.60, §8, p. 27, Problem 36. Definitions in §2, pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Song and Lin posed Problem 36 in the journal article. Xingkun Song answered it affirmatively in arXiv:2610.08333v1, Theorem 1.1, Corollary 6.9 and Corollary 7.2, giving connected oriented graphs with complete classes of arbitrary finite size, including explicit five- and six-vertex classes. The TrureTuring contributors independently proved existence in the nonabelian oriented Cayley subclass at the cited revision, in Witness.result with the concrete six-vertex witness of Witness.six_vertex_transfer. The latter gives the full existence conclusion for mixed graphs via $H=\\mathrm{i}A$.",
+    "revision": "6e9b5be07a390b46b5349aac0ddffec240501af7",
+    "sha256": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899"
+  },
+  "source_digest": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899",
+  "sources": {
+    "README.md": {
+      "sha256": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix.Norms.Operator\n\n/-- Hermitian adjacency of a finite simple unweighted mixed graph. -/\ndef songLin36MixedAdjacency {V : Type} (H : Matrix V V ℂ) : Prop :=\n  Hᴴ = H ∧ (∀ u, H u u = 0) ∧\n    ∀ u v, H u v = 0 ∨ H u v = 1 ∨ H u v = Complex.I ∨ H u v = -Complex.I\n\n/-- A modulus-one transition entry is perfect state transfer, with arbitrary phase. -/\nnoncomputable def songLin36Transfer {V : Type} [Fintype V] [DecidableEq V]\n    (H : Matrix V V ℂ) (u v : V) (t : ℝ) : Prop :=\n  ‖(NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)) v u‖ = 1\n\n/-- Song–Lin, Problem 36: a mixed graph with MST among more than four vertices. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V),\n    ∃ (H : Matrix V V ℂ) (S : Finset V),\n      songLin36MixedAdjacency H ∧ 4 < S.card ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → ∃ t : ℝ, songLin36Transfer H u v t\n",
+    "state": "preparing",
+    "target_digest": "b5824df1ab2293e3597eef4ddaaae993d41dc7b359e64b4d478c12ffa800fee9"
+  },
+  "target_id": "proposition"
+}

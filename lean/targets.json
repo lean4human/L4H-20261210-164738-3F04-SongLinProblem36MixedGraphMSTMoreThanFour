@@ -24,6 +24,30 @@
           "value": "判定混合图中可通过完美态转移相互到达的顶点数能否超过四。构造一张具有至少五个相互转移顶点的混合图即可给出肯定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "Sets of at most four vertices fail, five vertices suffice for the size condition, and equal vertices have the trivial zero-time transfer. The distinct pair condition retains all substantive obligations.",
+        "correspondence": {
+          "conclusion": "There exist a graph and a finite vertex subset of cardinality strictly larger than four, with perfect state transfer for each ordered distinct pair at some real time.",
+          "correspondence": "Unitary columns prove equivalence of the phase-vector condition and the norm-one entry at row v, column u. Finiteness equates a large subset with the maximum size exceeding four.",
+          "definitions": "Section 2 pages 3–4 defines H entries 0, 1, i, -i and Hermitian symmetry, evolution exp(-itH), unit-phase column-state PST, and MST on each pair.",
+          "hypotheses": "The finite simple unweighted mixed graph permits oriented graphs. The target imposes the adjacency conditions and no additional periodicity, connectivity or common time requirements.",
+          "reviewer": "site-review-lnJwzttIF5WkVd5hfJpIB4W2piCazsgA8bXkdAUbC5g",
+          "scope": "Affirmative existence for general mixed graphs. The oriented Cayley witness is a sufficient subclass construction and Song v1 Questions 2–4 impose separate conditions.",
+          "source_statement": "Journal article EJC 33(3), #P3.60, Section 8 page 27, Problem 36 asks “Is there a mixed graph that admits MST between more than four vertices?”"
+        },
+        "dependencies": "Mathlib provides finite sets, complex matrices, conjugate transpose, complex norms and matrix exponential. Mathematical correspondence uses unitarity of exp(-itH). The external witness is only used by the proof file.",
+        "domains": "Finite vertex type with decidable equality, complex square matrices, finite vertex subsets and real time, corresponding to the journal definitions.",
+        "evidence": {
+          "audit_sha256": "5b5d4d69268a38e57a80778e6d363d4d5c2b3fdf54ed9e17de19f2b199c64bd1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3c2b5f971eb8c8085b90c334b4c3f6c4cae76a5d524c2529c1082b14f76d2ca"
+        },
+        "nonvacuity": "The cardinality condition forces at least five vertices and at least twenty ordered distinct pairs, all subject to unit-modulus transfer. The written six-vertex witness confirms the intended existence scope.",
+        "preparer": "site-publication-6e9b5be07a390b46b5349aac0ddffec240501af7",
+        "reviewer": "site-review-lnJwzttIF5WkVd5hfJpIB4W2piCazsgA8bXkdAUbC5g",
+        "source_sha256": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899",
+        "target_digest": "b5824df1ab2293e3597eef4ddaaae993d41dc7b359e64b4d478c12ffa800fee9"
+      },
       "source": {
         "authors": [
           "Xingkun Song",
@@ -35,7 +59,7 @@
         "revision": "6e9b5be07a390b46b5349aac0ddffec240501af7",
         "sha256": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b5824df1ab2293e3597eef4ddaaae993d41dc7b359e64b4d478c12ffa800fee9"
     }
   }

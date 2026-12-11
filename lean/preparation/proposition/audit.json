@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite types of size at most four cannot satisfy 4 < S.card, so even empty or tiny graph types cannot provide spurious witnesses.",
+      "clause": "existence",
+      "conclusion": "The proposition asserts the affirmative existence of a graph and a set with more than four mutually transferring vertices.",
+      "definitions": "A finite simple unweighted mixed graph is encoded by its Hermitian adjacency matrix on a finite vertex type and a finite subset of vertices.",
+      "dependencies": "The existence quantifiers use Mathlib finite types, decidable equality, complex matrices and finite sets with the explicit conditions below.",
+      "hypotheses": "The graph belongs to the general mixed-graph class defined on pages 3–4, permitting undirected-only and oriented-only graphs.",
+      "nonvacuity": "The cardinality condition requires at least five distinct actual vertices and the adjacency and transfer conditions also have to hold.",
+      "quantifiers": "Problem 36 on journal page 27 asks for existence of one mixed graph, which the existential V, its finite instances, H and S express.",
+      "scope_and_credit": "Song and Lin posed Problem 36 in 2026. Song v1 later supplies oriented witnesses, and the cited TrureTuring result supplies a stronger subclass witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix is an admissible edgeless graph and purely oriented or undirected graphs are included. Diagonal loops are excluded explicitly.",
+      "clause": "adjacency",
+      "conclusion": "The conjunction is precisely the admissible adjacency constraint: zero for absence, one for an edge, and opposite imaginary units for arcs.",
+      "definitions": "Hermitian conjugacy enforces symmetric real edges and conjugate imaginary arc entries, exactly the four possibilities in journal page 3.",
+      "dependencies": "Matrix conjugate transpose and the four complex constants come from Mathlib. A graph is recovered from each off-diagonal nonzero entry pair.",
+      "hypotheses": "The finite graph is simple and unweighted, with zero diagonal and no simultaneous arc and undirected edge on an unordered pair.",
+      "nonvacuity": "For example one directed arc gives conjugate imaginary entries and a valid adjacency. The separate MST condition imposes the substantive existence task.",
+      "quantifiers": "The diagonal condition ranges over every vertex and the entry condition ranges over every ordered pair of vertices.",
+      "scope_and_credit": "The constraint follows the journal Section 2 definition and its oriented specialization; no group, regularity or connectivity hypothesis is imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real time includes zero and negative times. At zero the evolution is the identity, so distinct vertices cannot transfer at that time.",
+      "clause": "evolution",
+      "conclusion": "The same evolution U(t)=exp(-itH) is used in the original definition and in the Lean norm-one transition predicate.",
+      "definitions": "NormedSpace.exp applies to the complex matrix multiplied by the scalar -i times the real time, then reads row v and column u.",
+      "dependencies": "The definition uses Mathlib complex scalar multiplication, matrix operator norm scope and NormedSpace.exp on finite matrices.",
+      "hypotheses": "Hermitian adjacency and real time give a skew-Hermitian generator, hence a unitary exponential as stated on journal page 4.",
+      "nonvacuity": "Unitary evolution is mathematically defined for every finite admissible H and real t; the transfer equality is a substantive constraint.",
+      "quantifiers": "The transfer predicate accepts an arbitrary real time and two vertices, with the existential time chosen in the final pairwise clause.",
+      "scope_and_credit": "The evolution convention is fixed by Song and Lin, Section 2 page 4; the oriented form H=iA is compatible with the cited witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a distinct pair and zero time the entry is zero. All unit-modulus complex phases are admitted, including plus and minus one.",
+      "clause": "pst",
+      "conclusion": "If the entry at v,u has modulus one, every other entry of that column vanishes and the required phase is that entry itself. Conversely the phase equation implies modulus one.",
+      "definitions": "The coordinate vector e_u is the source column, so the transition entry is at row v, column u, as on journal page 4.",
+      "dependencies": "The argument uses unitary column norms and the complex norm in Mathlib; the phase can be recovered mathematically from that entry.",
+      "hypotheses": "Unitarity follows from Hᴴ=H and the real time evolution, guaranteeing each column has squared norm one.",
+      "nonvacuity": "The target equality demands a modulus-one entry, excluding a zero column or a merely nonzero transfer amplitude.",
+      "quantifiers": "For each ordered pair the final target existentially chooses t. The phase is implicit in the selected complex transition entry.",
+      "scope_and_credit": "The equivalence uses the journal page 4 PST definition and unitary matrix property, retaining its arbitrary complex phase convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cardinality four fails the strict inequality and cardinality five satisfies it. Repeated vertices cannot increase Finset.card.",
+      "clause": "mst",
+      "conclusion": "The target gives MST on more than four vertices, exactly the question in Section 8 Problem 36, with every distinct pair included.",
+      "definitions": "Finset V represents a subset of distinct vertices and its card is the size. The transfer predicate gives the page 4 PST condition.",
+      "dependencies": "The finite set cardinality and membership quantifiers encode the subset directly, using the two explicit matrix definitions.",
+      "hypotheses": "The adjacency constraints and strict cardinality threshold occur in the same conjunction as pairwise transfers.",
+      "nonvacuity": "The threshold forces at least twenty ordered distinct pair obligations, so the pairwise universal assertion cannot hold vacuously.",
+      "quantifiers": "One graph and one subset S are existentially chosen before every ordered pair u,v in S is quantified and its transfer time is chosen.",
+      "scope_and_credit": "The clause is the general existence question of Song and Lin; the nonabelian oriented Cayley subclass furnishes a sufficient witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal-vertex case is automatic at time zero with phase one. For distinct vertices the reverse direction is available at negative time by unitarity.",
+      "clause": "pairwise-time",
+      "conclusion": "The existence of a large MST subset is equivalent to the maximum MST subset exceeding four, with independently chosen times and phases.",
+      "definitions": "MST is the page 4 pairwise PST relation. A phase is recoverable for each ordered pair at its own time from the corresponding entry.",
+      "dependencies": "The equivalence uses finite subset cardinalities and the group law U(-t)=U(t)* from Section 2, plus the phase equivalence above.",
+      "hypotheses": "Finiteness gives a maximum cardinality among all MST subsets. An MST subset of size above four forces that maximum above four.",
+      "nonvacuity": "S has at least five distinct vertices, and choosing different times still requires actual perfect transfer for each of the ordered pairs.",
+      "quantifiers": "For every distinct pair in the selected S the quantifier for real t occurs inside both vertex membership quantifiers.",
+      "scope_and_credit": "This preserves the original Problem 36 quantifier scope. Song v1 Question 2 additionally asks about global periodicity and arbitrary class sizes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3c2b5f971eb8c8085b90c334b4c3f6c4cae76a5d524c2529c1082b14f76d2ca",
+  "repository": "lean4human/L4H-20261210-164738-3F04-SongLinProblem36MixedGraphMSTMoreThanFour",
+  "reviewer_operation": "site-review-lnJwzttIF5WkVd5hfJpIB4W2piCazsgA8bXkdAUbC5g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal final version Section 8 page 27 poses exactly the existence question quoted in the original statement, and Section 2 pages 3–4 supplies the graph, evolution, PST and MST definitions. The frozen README and Target.lean clauses jointly cover finite simple unweighted mixed adjacency, real time, arbitrary unit phase, the ordered distinct pair quantifier, and cardinality strictly above four. Unitarity recovers the phase from the transition entry, and finiteness gives the maximum-subset equivalence. Song v1 and the fixed upstream witness answer the affirmative existence proposition without changing its scope or historical attribution.",
+  "source_digest": "30715f77394cd1883837f25cb6af9aea2ebec3579bbd7289313553eada5c8899",
+  "target_id": "proposition"
+}
