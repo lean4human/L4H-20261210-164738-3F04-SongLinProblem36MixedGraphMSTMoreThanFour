@@ -1,10 +1,9 @@
+-- trureturing-ref: a275974ef9366855d03efb0bc9545cca8446d5a2
 import Target
 import D5.S3.Quantum.Dynamics.CayleyMultipleStateTransfer.Witness
 
 open Matrix NormedSpace
 open scoped Matrix.Norms.Operator
-
-namespace SongLin36
 
 open D5.S3.Quantum.Dynamics.CayleyMultipleStateTransfer
 
@@ -51,10 +50,12 @@ private lemma exp_mixedAdj [Fintype Witness.G] [DecidableEq Witness.G]
   rw [hinput]
   exact (NormedSpace.map_exp f hf (t • Product.skewAdj C)).symm
 
-attribute [local instance] Witness.instDecidableEqQ Witness.instFintypeQ
-  Witness.instDecidableEqD Witness.instFintypeD
+noncomputable local instance : DecidableEq Quaternion.Q := Witness.instDecidableEqQ
+noncomputable local instance : Fintype Quaternion.Q := Witness.instFintypeQ
+local instance : DecidableEq Witness.D := Witness.instDecidableEqD
+local instance : Fintype Witness.D := Witness.instFintypeD
 
-theorem solution : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   obtain ⟨_, _, _, ⟨ho, _, _⟩, _, _, _, hcard, _, ht⟩ := Witness.six_vertex_transfer
   refine ⟨Witness.G, inferInstance, inferInstance, mixedAdj Witness.connections,
     Product.orbit Witness.shift, mixedAdj_valid _, ?_, ?_⟩
@@ -66,7 +67,3 @@ theorem solution : wishpool_target_prop := by
     unfold songLin36Transfer
     rw [exp_mixedAdj, Matrix.map_apply, Complex.norm_real, Real.norm_eq_abs]
     exact hnorm
-
-end SongLin36
-
-theorem wishpool_solution : wishpool_target_prop := SongLin36.solution
